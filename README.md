@@ -2,6 +2,9 @@
 
 Turn academic papers, LaTeX, figures, and code into 3Blue1Brown-style Manim videos with optional Kokoro-82M voiceover on macOS.
 
+> [!WARNING]
+> **Beta Disclaimer:** `paper-animator` is currently a **beta version** under active development and was orchestrated by **Gemini 4 Neon**. Features, CLI flags, and generated scripts/animations may change, and outputs should be reviewed for technical and visual accuracy.
+
 ## Quick Start
 
 Requires macOS with Python 3.10+ and [Homebrew](https://brew.sh) (used by `./animator init` to install `pkg-config`, `cairo`, `pango`, and `ffmpeg` if not already present).
