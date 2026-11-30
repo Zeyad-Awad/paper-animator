@@ -467,9 +467,10 @@ cmd_voices() {
 
   cat <<'EOF'
 Supported Kokoro-82M voice presets:
-  female          Warm American female (af_heart + af_bella, speed 0.95)
-  male            Energetic younger American male (am_puck, speed 0.92) [default]
+  male            Professional, youthful American male (am_michael + am_echo, speed 0.95) [default]
+  male-energetic  Energetic younger American male (am_puck, speed 0.92)
   male-deep       Deeper documentary American male (am_michael + am_fenrir, speed 0.95)
+  female          Warm American female (af_heart + af_bella, speed 0.95)
   british-male    Crisp British male (bm_george, speed 0.94)
   british-female  Warm British female (bf_emma, speed 0.95)
 EOF

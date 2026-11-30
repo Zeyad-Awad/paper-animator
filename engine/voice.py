@@ -16,9 +16,10 @@ from kokoro_onnx import Kokoro
 TARGET_SR = 24000
 
 VOICE_PRESETS: dict[str, tuple[str, float]] = {
-    "female": ("af_heart:0.65,af_bella:0.35", 0.95),
-    "male": ("am_puck", 0.92),
+    "male": ("am_michael:0.70,am_echo:0.30", 0.95),
+    "male-energetic": ("am_puck", 0.92),
     "male-deep": ("am_michael:0.65,am_fenrir:0.35", 0.95),
+    "female": ("af_heart:0.65,af_bella:0.35", 0.95),
     "british-male": ("bm_george", 0.94),
     "british-female": ("bf_emma", 0.95),
 }

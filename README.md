@@ -48,9 +48,10 @@ Requires macOS with Python 3.10+ and [Homebrew](https://brew.sh) (used by `./ani
 
 | Preset | Voice profile | Speed |
 | :--- | :--- | :--- |
-| `male` | Energetic younger American male (`am_puck`, default) | 0.92 |
-| `female` | Warm, conversational American female (`af_heart` + `af_bella`) | 0.95 |
+| `male` | Professional, youthful American male (`am_michael` + `am_echo`, default) | 0.95 |
+| `male-energetic` | Energetic younger American male (`am_puck`) | 0.92 |
 | `male-deep` | Deeper documentary American male (`am_michael` + `am_fenrir`) | 0.95 |
+| `female` | Warm, conversational American female (`af_heart` + `af_bella`) | 0.95 |
 | `british-male` | Crisp British male (`bm_george`) | 0.94 |
 | `british-female` | Warm British female (`bf_emma`) | 0.95 |
 
