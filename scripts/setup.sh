@@ -61,13 +61,16 @@ if [[ -x "$ROOT_DIR/animator" ]]; then
   ln -sf "$ROOT_DIR/animator" "$VENV_DIR/bin/animator"
 fi
 
-# 3. Expose bundled ffmpeg from imageio-ffmpeg if ffmpeg is not on PATH
-if [[ ! -x "$VENV_DIR/bin/ffmpeg" ]]; then
+# 3. Ensure ffmpeg is available (PATH, bundled imageio-ffmpeg, or Homebrew)
+if [[ ! -x "$VENV_DIR/bin/ffmpeg" ]] && ! command -v ffmpeg >/dev/null 2>&1; then
   FFMPEG_BUNDLED="$("$VENV_DIR/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())' 2>/dev/null || true)"
   if [[ -n "$FFMPEG_BUNDLED" && -x "$FFMPEG_BUNDLED" ]]; then
     ln -sf "$FFMPEG_BUNDLED" "$VENV_DIR/bin/ffmpeg"
     echo "==> Linked ffmpeg -> $FFMPEG_BUNDLED"
-  elif ! command -v ffmpeg >/dev/null 2>&1; then
+  elif command -v brew >/dev/null 2>&1; then
+    echo "==> Installing ffmpeg via Homebrew"
+    brew install ffmpeg
+  else
     echo "Warning: ffmpeg not found. Install with 'brew install ffmpeg'." >&2
   fi
 fi
@@ -76,13 +79,13 @@ fi
 TBIN="$TINYTEX_DIR/bin/universal-darwin"
 if [[ ! -x "$TBIN/tlmgr" ]]; then
   echo "==> Downloading portable TinyTeX into $TINYTEX_DIR"
-  TMP_TGZ="$(mktemp /tmp/tinytex.XXXXXX.tgz)"
-  trap 'rm -f "$TMP_TGZ"' EXIT
-  curl -fL --retry 3 -o "$TMP_TGZ" \
-    "https://github.com/rstudio/tinytex-releases/releases/latest/download/TinyTeX-1.tgz"
+  TMP_ARCHIVE="$(mktemp /tmp/tinytex.XXXXXX)"
+  trap 'rm -f "$TMP_ARCHIVE"' EXIT
+  curl -fL --retry 3 -o "$TMP_ARCHIVE" \
+    "https://github.com/rstudio/tinytex-releases/releases/download/daily/TinyTeX-1-darwin.tar.xz"
   rm -rf "$TINYTEX_DIR"
   mkdir -p "$TINYTEX_DIR"
-  tar -xzf "$TMP_TGZ" --strip-components=1 -C "$TINYTEX_DIR"
+  tar -xJf "$TMP_ARCHIVE" --strip-components=1 -C "$TINYTEX_DIR"
 fi
 
 echo "==> Installing required LaTeX packages for Manim MathTex"
