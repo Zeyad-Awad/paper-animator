@@ -65,3 +65,7 @@ paper-animator/
 ```
 
 Supports **macOS** (`Darwin`). Downloaded toolchains and renders (`.venv/`, `.tinytex/`, `models/`, `projects/*/media/`, `projects/*/audio/`) stay local and gitignored.
+
+## License
+
+MIT License — see [LICENSE](LICENSE). Copyright © 2026 Zeyad Ahmed.
