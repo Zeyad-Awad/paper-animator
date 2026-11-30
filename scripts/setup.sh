@@ -29,6 +29,27 @@ fi
 
 "$PYTHON_BIN" -c 'import sys; assert sys.version_info >= (3, 10), f"Need Python 3.10+, found {sys.version}"'
 
+# 2. Ensure native C dependencies for pycairo / manimpango (pkg-config, cairo, pango)
+if ! command -v brew >/dev/null 2>&1; then
+  for brew_candidate in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [[ -x "$brew_candidate" ]]; then
+      export PATH="$(dirname "$brew_candidate"):$PATH"
+      break
+    fi
+  done
+fi
+
+if ! command -v pkg-config >/dev/null 2>&1 || ! pkg-config --exists cairo pango 2>/dev/null; then
+  if command -v brew >/dev/null 2>&1; then
+    echo "==> Installing system dependencies via Homebrew (pkg-config, cairo, pango)"
+    brew install pkg-config cairo pango
+  else
+    echo "Error: Missing cairo, pango, or pkg-config required to build pycairo for manim." >&2
+    echo "Install Homebrew (https://brew.sh) and run: brew install pkg-config cairo pango" >&2
+    exit 1
+  fi
+fi
+
 echo "==> Setting up Python virtual environment in $VENV_DIR"
 if [[ ! -d "$VENV_DIR" ]]; then
   "$PYTHON_BIN" -m venv "$VENV_DIR"
@@ -40,7 +61,7 @@ if [[ -x "$ROOT_DIR/animator" ]]; then
   ln -sf "$ROOT_DIR/animator" "$VENV_DIR/bin/animator"
 fi
 
-# 2. Expose bundled ffmpeg from imageio-ffmpeg if ffmpeg is not on PATH
+# 3. Expose bundled ffmpeg from imageio-ffmpeg if ffmpeg is not on PATH
 if [[ ! -x "$VENV_DIR/bin/ffmpeg" ]]; then
   FFMPEG_BUNDLED="$("$VENV_DIR/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())' 2>/dev/null || true)"
   if [[ -n "$FFMPEG_BUNDLED" && -x "$FFMPEG_BUNDLED" ]]; then
@@ -51,7 +72,7 @@ if [[ ! -x "$VENV_DIR/bin/ffmpeg" ]]; then
   fi
 fi
 
-# 3. Install portable TinyTeX + required LaTeX packages into .tinytex/
+# 4. Install portable TinyTeX + required LaTeX packages into .tinytex/
 TBIN="$TINYTEX_DIR/bin/universal-darwin"
 if [[ ! -x "$TBIN/tlmgr" ]]; then
   echo "==> Downloading portable TinyTeX into $TINYTEX_DIR"
@@ -70,7 +91,7 @@ echo "==> Installing required LaTeX packages for Manim MathTex"
   ragged2e physics tipa wasysym xcolor amsmath amsfonts babel-english \
   cm-super microtype adjustbox booktabs >/dev/null
 
-# 4. Download Kokoro-82M ONNX weights into models/
+# 5. Download Kokoro-82M ONNX weights into models/
 mkdir -p "$MODELS_DIR"
 KOKORO_BASE="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 if [[ ! -f "$MODELS_DIR/kokoro-v1.0.onnx" ]]; then
@@ -82,7 +103,7 @@ if [[ ! -f "$MODELS_DIR/voices-v1.0.bin" ]]; then
   curl -fL --retry 3 -o "$MODELS_DIR/voices-v1.0.bin" "$KOKORO_BASE/voices-v1.0.bin"
 fi
 
-# 5. Smoke test imports
+# 6. Smoke test imports
 "$VENV_DIR/bin/python" -c "import manim, kokoro_onnx, soundfile, srt; print('All dependencies verified.')"
 echo "==> Setup complete."
 echo "Next: try './animator demo --open' or start a project with './animator new my-paper'"

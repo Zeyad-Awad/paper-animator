@@ -4,6 +4,8 @@ Turn academic papers, LaTeX, figures, and code into 3Blue1Brown-style Manim vide
 
 ## Quick Start
 
+Requires macOS with Python 3.10+ and [Homebrew](https://brew.sh) (used by `./animator init` to install `pkg-config`, `cairo`, and `pango` if not already present).
+
 ```bash
 # 1. One-time macOS setup (.venv, Manim, Kokoro-82M weights, TinyTeX)
 ./animator init

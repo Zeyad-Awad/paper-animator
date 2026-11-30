@@ -491,7 +491,15 @@ cmd_doctor() {
     missing=1
   fi
 
-  # 2. Python venv + packages
+  # 2. Native C dependencies for Manim (pkg-config, cairo, pango)
+  if command -v pkg-config >/dev/null 2>&1 && pkg-config --exists cairo pango >/dev/null 2>&1; then
+    echo "[ok]      Cairo & Pango (pkg-config)"
+  else
+    echo "[missing] Cairo, Pango, or pkg-config (brew install pkg-config cairo pango)"
+    missing=1
+  fi
+
+  # 3. Python venv + packages
   if [[ -x "$VENV_DIR/bin/python" ]]; then
     if "$VENV_DIR/bin/python" -c "import manim, kokoro_onnx, soundfile, srt" >/dev/null 2>&1; then
       echo "[ok]      Python venv & packages ($VENV_DIR)"
@@ -504,7 +512,7 @@ cmd_doctor() {
     missing=1
   fi
 
-  # 3. ffmpeg
+  # 4. ffmpeg
   if [[ -x "$VENV_DIR/bin/ffmpeg" ]]; then
     echo "[ok]      ffmpeg ($VENV_DIR/bin/ffmpeg)"
   elif command -v ffmpeg >/dev/null 2>&1; then
@@ -514,7 +522,7 @@ cmd_doctor() {
     missing=1
   fi
 
-  # 4. LaTeX / TinyTeX
+  # 5. LaTeX / TinyTeX
   local tbin="$TINYTEX_DIR/bin/universal-darwin"
   if [[ -x "$tbin/dvisvgm" && -x "$tbin/latex" ]]; then
     echo "[ok]      TinyTeX ($tbin)"
@@ -525,7 +533,7 @@ cmd_doctor() {
     missing=1
   fi
 
-  # 5. Kokoro weights
+  # 6. Kokoro weights
   if [[ -f "$MODELS_DIR/kokoro-v1.0.onnx" && -f "$MODELS_DIR/voices-v1.0.bin" ]]; then
     echo "[ok]      Kokoro-82M weights ($MODELS_DIR)"
   else
