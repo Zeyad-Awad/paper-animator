@@ -23,7 +23,7 @@ VOICE_PRESETS: dict[str, tuple[str, float]] = {
     "british-female": ("bf_emma", 0.95),
 }
 
-DEFAULT_PRESET = "female"
+DEFAULT_PRESET = "male"
 
 
 def normalize_beats(raw_beats: list[Any]) -> list[dict[str, Any]]:

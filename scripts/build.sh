@@ -11,7 +11,7 @@ shift
 
 QUALITY="-ql"
 AUDIO_MODE="silent"
-VOICE_PRESET="female"
+VOICE_PRESET="male"
 FORCE_SYNTH=0
 
 while [[ $# -gt 0 ]]; do
@@ -30,7 +30,7 @@ while [[ $# -gt 0 ]]; do
         VOICE_PRESET="$2"
         shift 2
       else
-        VOICE_PRESET="female"
+        VOICE_PRESET="male"
         shift
       fi
       ;;

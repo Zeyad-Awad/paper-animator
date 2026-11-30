@@ -9,15 +9,15 @@ Synthesize Kokoro-82M narration for `projects/<project>/`, align scene durations
 
 ## Supported Presets
 
-- `female` (default): warm American female (`af_heart:0.65,af_bella:0.35`, speed `0.95`)
-- `male`: energetic younger American male (`am_puck`, speed `0.92`)
+- `male` (default): energetic younger American male (`am_puck`, speed `0.92`)
+- `female`: warm American female (`af_heart:0.65,af_bella:0.35`, speed `0.95`)
 - `male-deep`: deeper documentary American male (`am_michael:0.65,am_fenrir:0.35`, speed `0.95`)
 - `british-male`: crisp British male (`bm_george`, speed `0.94`)
 - `british-female`: warm British female (`bf_emma`, speed `0.95`)
 
 ## Workflow
 
-1. Confirm `projects/<project>/narration_script.py` and `projects/<project>/animation.py` exist. Ask or infer the desired `--voice` preset (`female` if unspecified).
+1. Confirm `projects/<project>/narration_script.py` and `projects/<project>/animation.py` exist. Ask or infer the desired `--voice` preset (`male` if unspecified).
 2. Run a fast draft voiced build first:
    - `./animator build <project> --draft --voice <preset>`
    - Wait for synthesis + `--draft` render + FFmpeg mastering to complete.
